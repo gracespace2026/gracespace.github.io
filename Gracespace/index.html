@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraceSpace — Held by Grace. Loved by God.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #1d7a82;
+      --teal-dark:  #145960;
+      --teal-light: #e8f4f5;
+      --gold:       #b8965a;
+      --gold-light: #f7f0e3;
+      --cream:      #faf8f4;
+      --ink:        #2c2c2c;
+      --muted:      #6b6560;
+      --white:      #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(250, 248, 244, 0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    .nav-logo img {
+      height: 48px;
+      width: auto;
+      transition: opacity 0.3s;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--teal);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 30px;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--white) !important; }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 120px 24px 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('WhatsApp Image 2026-04-03 at 00.08.56.jpeg');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.35) saturate(0.6);
+      transform: scale(1.05);
+      transition: transform 12s ease;
+    }
+    #hero:hover .hero-bg { transform: scale(1.0); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(20, 89, 96, 0.55) 0%,
+        rgba(0, 0, 0, 0.35) 50%,
+        rgba(184, 150, 90, 0.25) 100%
+      );
+    }
+
+    /* Floating feathers */
+    .feathers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .feather {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-up var(--dur) var(--delay) infinite ease-in-out;
+    }
+    @keyframes float-up {
+      0%   { opacity: 0; transform: translateY(0) translateX(0) scale(0.5); }
+      20%  { opacity: 0.6; }
+      80%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-80vh) translateX(var(--drift)) scale(1.5); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+    .hero-logo {
+      width: 280px;
+      max-width: 80vw;
+      margin-bottom: 32px;
+      filter: brightness(0) invert(1);
+      animation: fade-down 1s ease both;
+    }
+    .hero-tagline {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.45;
+      margin-bottom: 20px;
+      animation: fade-up 1s 0.3s ease both;
+    }
+    .hero-tagline em {
+      font-style: italic;
+      color: #e5c97a;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto 48px;
+      animation: fade-up 1s 0.5s ease both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fade-up 1s 0.7s ease both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.04); }
+    .btn-yt {
+      background: #ff0000;
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(255,0,0,0.35);
+    }
+    .btn-yt:hover { background: #cc0000; box-shadow: 0 8px 30px rgba(255,0,0,0.5); }
+    .btn-ig {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(130,58,180,0.35);
+    }
+    .btn-ig:hover { box-shadow: 0 8px 30px rgba(130,58,180,0.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: fade-up 1s 1.2s ease both;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: grow-line 1.5s 1.5s ease infinite;
+    }
+    @keyframes grow-line {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    /* ── SCRIPTURE TICKER ─────────────────────────────── */
+    .scripture-banner {
+      background: var(--teal-dark);
+      padding: 18px 40px;
+      overflow: hidden;
+      position: relative;
+    }
+    .scripture-track {
+      display: flex;
+      gap: 80px;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+    .scripture-track:hover { animation-play-state: paused; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .scripture-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      flex-shrink: 0;
+    }
+    .scripture-item span {
+      color: #e5c97a;
+      font-style: normal;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+
+    /* ── SECTION BASE ────────────────────────────────── */
+    section { padding: 100px 40px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      color: var(--teal-dark);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-body {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── ABOUT ───────────────────────────────────────── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap img {
+      width: 100%;
+      border-radius: 4px;
+      display: block;
+      object-fit: cover;
+      height: 480px;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 110px;
+      height: 110px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--white);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.4;
+      padding: 12px;
+      box-shadow: 0 8px 30px rgba(29, 122, 130, 0.4);
+    }
+    .about-badge strong {
+      font-size: 22px;
+      font-style: italic;
+      display: block;
+    }
+    .about-verse {
+      margin-top: 32px;
+      padding: 24px 28px;
+      border-left: 3px solid var(--gold);
+      background: var(--gold-light);
+      border-radius: 0 8px 8px 0;
+    }
+    .about-verse p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--teal-dark);
+      line-height: 1.6;
+    }
+    .about-verse cite {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── PILLARS ─────────────────────────────────────── */
+    #pillars { background: var(--cream); }
+    .pillars-intro {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+    }
+    .pillars-intro .section-body { margin: 0 auto; }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .pillar-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: default;
+    }
+    .pillar-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(29,122,130,0.12);
+      border-color: rgba(29,122,130,0.2);
+    }
+    .pillar-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 26px;
+      transition: background 0.3s;
+    }
+    .pillar-card:hover .pillar-icon { background: var(--teal); }
+    .pillar-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+    }
+    .pillar-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── VERSE SPOTLIGHT ──────────────────────────────── */
+    #verse-spotlight {
+      background: var(--teal-dark);
+      text-align: center;
+      padding: 100px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .verse-spotlight-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(184,150,90,0.12) 0%, transparent 70%);
+    }
+    .verse-carousel {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .verse-slide {
+      display: none;
+      animation: fade-cross 0.6s ease;
+    }
+    .verse-slide.active { display: block; }
+    @keyframes fade-cross {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .verse-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+    .verse-ref {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #e5c97a;
+    }
+    .verse-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 40px;
+    }
+    .verse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .verse-dot.active {
+      background: #e5c97a;
+      transform: scale(1.4);
+    }
+
+    /* ── JOIN / CTA ──────────────────────────────────── */
+    #join {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--teal-light) 100%);
+      text-align: center;
+    }
+    .join-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--teal-dark);
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+    .join-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 56px;
+      line-height: 1.7;
+    }
+    .join-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .join-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 44px 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .join-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+    }
+    .join-card-icon {
+      font-size: 44px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .join-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+    }
+    .join-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .btn-lg {
+      padding: 16px 36px;
+      font-size: 15px;
+      width: 100%;
+      justify-content: center;
+    }
+    .pulse-ring {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50px;
+      animation: pulse-anim 2s ease infinite;
+    }
+    .pulse-ring.yt::before { border: 2px solid rgba(255,0,0,0.4); }
+    .pulse-ring.ig::before { border: 2px solid rgba(130,58,180,0.4); }
+    @keyframes pulse-anim {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.08); opacity: 0; }
+    }
+
+    /* ── HANDLE DISPLAY ──────────────────────────────── */
+    .handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(29,122,130,0.08);
+      border: 1px solid rgba(29,122,130,0.2);
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal-dark);
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      padding: 60px 40px 32px;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-logo {
+      height: 44px;
+      filter: brightness(0) invert(0.85);
+      margin-bottom: 24px;
+    }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 32px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      list-style: none;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.45);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #e5c97a; }
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .social-icon:hover { transform: translateY(-3px) scale(1.1); }
+    .si-yt  { background: #ff0000; }
+    .si-ig  { background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); }
+    .footer-copy {
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      color: rgba(255,255,255,0.25);
+    }
+    .footer-copy a { color: #e5c97a; text-decoration: none; }
+
+    /* ── KEYFRAMES ───────────────────────────────────── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-down {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+      .join-cards { grid-template-columns: 1fr; }
+      .about-image-wrap img { height: 300px; }
+    }
+    @media (max-width: 560px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ════════════════════════════════════════════ -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+    <img src="GraceSpace logo/GraceSpace Logo Concepts-08.png" alt="GraceSpace" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#pillars">Topics</a></li>
+    <li><a href="#join">Join Us</a></li>
+    <li><a href="#join" class="nav-cta">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ═══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- floating particles -->
+  <div class="feathers" id="feathers"></div>
+
+  <div class="hero-content">
+    <img class="hero-logo" src="GraceSpace logo/GraceSpace Logo Concepts-08.png" alt="GraceSpace" />
+    <h1 class="hero-tagline">
+      A place for honest conversations, biblical truth, and authentic stories to help you slow down, breathe, and remember — <em>you are held, loved and renewed by grace.</em>
+    </h1>
+    <div class="hero-actions">
+      <a href="https://www.youtube.com/@gracespace2026" target="_blank" rel="noopener" class="btn btn-yt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        Subscribe on YouTube
+      </a>
+      <a href="https://www.instagram.com/gracespace2026" target="_blank" rel="noopener" class="btn btn-ig">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.7 1.7 4.8 4.8.1 1.3.1 1.6.1 4.9s0 3.6-.1 4.8c-.1 3.2-1.6 4.8-4.8 4.8-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1C3.9 21.5 2.4 20 2.3 16.8c-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1.1 8.3 0 8.7 0 12s0 3.7.1 4.9C.3 21.3 2.7 23.7 7.1 23.9c1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.7 2.7 21.3.3 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+        Follow on Instagram
+      </a>
+      <a href="#about" class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ SCRIPTURE BANNER ════════════════════════════════ -->
+<div class="scripture-banner">
+  <div class="scripture-track" id="ticker">
+    <span class="scripture-item">"Let us approach God's throne of grace with confidence, so that we may receive mercy and find grace to help us in our time of need."<span>— Hebrews 4:16</span></span>
+    <span class="scripture-item">"My grace is sufficient for you, for my power is made perfect in weakness."<span>— 2 Corinthians 12:9</span></span>
+    <span class="scripture-item">"For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God."<span>— Ephesians 2:8</span></span>
+    <span class="scripture-item">"Let us approach God's throne of grace with confidence, so that we may receive mercy and find grace to help us in our time of need."<span>— Hebrews 4:16</span></span>
+    <span class="scripture-item">"My grace is sufficient for you, for my power is made perfect in weakness."<span>— 2 Corinthians 12:9</span></span>
+    <span class="scripture-item">"For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God."<span>— Ephesians 2:8</span></span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <img src="WhatsApp Image 2026-04-03 at 00.08.56.jpeg" alt="Hands resting on an open Bible" />
+        <div class="about-badge">
+          <strong>Grace</strong>meets you here
+        </div>
+      </div>
+      <div>
+        <p class="section-label reveal">Our Vision</p>
+        <h2 class="section-title reveal reveal-delay-1">Where God's grace meets everyday life.</h2>
+        <p class="section-body reveal reveal-delay-2">
+          GraceSpace is a Christ-centred space created for people who are tired of performing
+          and ready to be real. Not when you're perfect — but when you're weak, weary, and
+          wondering if grace still reaches where you are.
+        </p>
+        <p class="section-body reveal reveal-delay-2" style="margin-top:16px">
+          Through honest conversations, biblical truth, and authentic stories, we invite
+          you to slow down and remember: you are held, loved, and being renewed by grace
+          — every single day.
+        </p>
+        <div class="about-verse reveal reveal-delay-3">
+          <p>"GraceSpace exists to encourage spiritual growth, restore weary hearts, and
+          remind every listener that grace matters."</p>
+          <cite>— GraceSpace Vision</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PILLARS ══════════════════════════════════════════ -->
+<section id="pillars">
+  <div class="container">
+    <div class="pillars-intro reveal">
+      <p class="section-label">What We Talk About</p>
+      <h2 class="section-title">Kingdom conversations<br />for everyday life.</h2>
+      <p class="section-body">
+        Four pillars, one purpose — helping you grow deeper in faith while navigating
+        real life with kingdom-centred wisdom.
+      </p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-icon">🙏</div>
+        <h3 class="pillar-name">Faith</h3>
+        <p class="pillar-desc">Rooted in scripture and honest about doubt. Real talks on walking with God through every season of life.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-icon">🏡</div>
+        <h3 class="pillar-name">Family</h3>
+        <p class="pillar-desc">Navigating relationships, parenting, and belonging — through the lens of grace, love, and biblical truth.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <div class="pillar-icon">🌱</div>
+        <h3 class="pillar-name">Growth</h3>
+        <p class="pillar-desc">Personal development that goes beyond self-help. Spiritual, emotional, and mental growth grounded in purpose.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-4">
+        <div class="pillar-icon">✨</div>
+        <h3 class="pillar-name">Career</h3>
+        <p class="pillar-desc">Work, calling, and ambition — explored through kingdom principles so your vocation becomes your mission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VERSE SPOTLIGHT ══════════════════════════════════ -->
+<section id="verse-spotlight">
+  <div class="verse-spotlight-bg"></div>
+  <div class="verse-carousel">
+    <p class="section-label" style="color:#e5c97a;margin-bottom:32px">Words That Hold You</p>
+    <div class="verse-slide active">
+      <p class="verse-text">"Let us then approach God's throne of grace with confidence, so that we may receive mercy and find grace to help us in our time of need."</p>
+      <p class="verse-ref">Hebrews 4:16 · NIV</p>
+    </div>
+    <div class="verse-slide">
+      <p class="verse-text">"My grace is sufficient for you, for my power is made perfect in weakness."</p>
+      <p class="verse-ref">2 Corinthians 12:9 · NIV</p>
+    </div>
+    <div class="verse-slide">
+      <p class="verse-text">"For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God."</p>
+      <p class="verse-ref">Ephesians 2:8 · NIV</p>
+    </div>
+    <div class="verse-slide">
+      <p class="verse-text">"The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing."</p>
+      <p class="verse-ref">Zephaniah 3:17 · NIV</p>
+    </div>
+    <div class="verse-dots" id="verseDots"></div>
+  </div>
+</section>
+
+<!-- ══ JOIN / CTA ═══════════════════════════════════════ -->
+<section id="join">
+  <div class="container">
+    <h2 class="join-heading reveal">Join the GraceSpace community.</h2>
+    <p class="join-sub reveal">
+      Subscribe for honest conversations that meet you in the middle of real life.
+      New content every week to encourage your faith and restore your heart.
+    </p>
+    <div class="join-cards reveal">
+
+      <!-- YouTube Card -->
+      <div class="join-card">
+        <span class="join-card-icon">▶️</span>
+        <div class="handle-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          @gracespace2026
+        </div>
+        <h3>Watch on YouTube</h3>
+        <p>Full episodes, devotional content, and honest conversations — all on our YouTube channel. Hit subscribe and never miss a new video.</p>
+        <div class="pulse-ring yt">
+          <a href="https://www.youtube.com/@gracespace2026" target="_blank" rel="noopener" class="btn btn-yt btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+            Subscribe Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Instagram Card -->
+      <div class="join-card">
+        <span class="join-card-icon">📸</span>
+        <div class="handle-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.7 1.7 4.8 4.8.1 1.3.1 1.6.1 4.9s0 3.6-.1 4.8c-.1 3.2-1.6 4.8-4.8 4.8-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1C3.9 21.5 2.4 20 2.3 16.8c-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1.1 8.3 0 8.7 0 12s0 3.7.1 4.9C.3 21.3 2.7 23.7 7.1 23.9c1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.7 2.7 21.3.3 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+          @gracespace2026
+        </div>
+        <h3>Connect on Instagram</h3>
+        <p>Daily grace reminders, behind-the-scenes moments, and a community of people choosing grace over perfection. Join us on Instagram.</p>
+        <div class="pulse-ring ig">
+          <a href="https://www.instagram.com/gracespace2026" target="_blank" rel="noopener" class="btn btn-ig btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.7 1.7 4.8 4.8.1 1.3.1 1.6.1 4.9s0 3.6-.1 4.8c-.1 3.2-1.6 4.8-4.8 4.8-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1C3.9 21.5 2.4 20 2.3 16.8c-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1.1 8.3 0 8.7 0 12s0 3.7.1 4.9C.3 21.3 2.7 23.7 7.1 23.9c1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.7 2.7 21.3.3 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+            Follow @gracespace2026
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═══════════════════════════════════════════ -->
+<footer>
+  <img class="footer-logo" src="GraceSpace logo/GraceSpace Logo Concepts-08.png" alt="GraceSpace" />
+  <p class="footer-tagline">Held by Grace. Loved by God.</p>
+  <div class="footer-social">
+    <a href="https://www.youtube.com/@gracespace2026" target="_blank" rel="noopener" class="social-icon si-yt" title="YouTube @gracespace2026">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/gracespace2026" target="_blank" rel="noopener" class="social-icon si-ig" title="Instagram @gracespace2026">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.7 1.7 4.8 4.8.1 1.3.1 1.6.1 4.9s0 3.6-.1 4.8c-.1 3.2-1.6 4.8-4.8 4.8-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1C3.9 21.5 2.4 20 2.3 16.8c-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1.1 8.3 0 8.7 0 12s0 3.7.1 4.9C.3 21.3 2.7 23.7 7.1 23.9c1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9C23.7 2.7 21.3.3 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>
+    </a>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#pillars">Topics</a></li>
+    <li><a href="#join">Join Us</a></li>
+    <li><a href="https://www.youtube.com/@gracespace2026" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.instagram.com/gracespace2026" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+  <p class="footer-copy">
+    &copy; 2026 GraceSpace. All rights reserved. &nbsp;·&nbsp;
+    <a href="https://www.youtube.com/@gracespace2026" target="_blank" rel="noopener">@gracespace2026</a>
+  </p>
+</footer>
+
+<!-- ══ SCRIPTS ══════════════════════════════════════════ -->
+<script>
+  // ── Sticky nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Floating particles in hero
+  const featherContainer = document.getElementById('feathers');
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'feather';
+    el.style.cssText = `
+      left: ${Math.random() * 100}%;
+      bottom: ${Math.random() * 20}%;
+      --dur: ${6 + Math.random() * 8}s;
+      --delay: ${Math.random() * 8}s;
+      --drift: ${(Math.random() - 0.5) * 80}px;
+      width: ${3 + Math.random() * 5}px;
+      height: ${3 + Math.random() * 5}px;
+    `;
+    featherContainer.appendChild(el);
+  }
+
+  // ── Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Verse carousel
+  const slides = document.querySelectorAll('.verse-slide');
+  const dotsContainer = document.getElementById('verseDots');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'verse-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Verse ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+  }
+
+  // Auto-advance every 6 seconds
+  setInterval(() => goTo((current + 1) % slides.length), 6000);
+
+  // ── Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
